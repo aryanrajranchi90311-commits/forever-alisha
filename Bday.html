@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="Transition.css">
+
+<style>
+
+.timeline{
+    padding:40px 20px;
+}
+.story-card{
+    background:white;
+    margin:25px auto;
+    padding:20px;
+    border-radius:20px;
+}
+.story-card{
+    background:white;
+    margin:25px auto;
+    padding:20px;
+    border-radius:20px;
+    max-width:500px;
+
+    box-shadow:0 10px 25px rgba(255,105,180,0.15);
+
+    opacity:0;
+    transform:translateY(50px);
+
+    animation:slideUp 0.8s ease forwards;
+}
+</style>
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:Poppins,sans-serif;
+background:linear-gradient(135deg,#fff5f7,#ffe4ef);
+text-align:center;
+overflow-x:hidden;
+}
+
+.hero{
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+padding:20px;
+}
+
+h1{
+font-family:'Great Vibes',cursive;
+font-size:80px;
+color:#ff4d94;
+}
+
+h2{
+margin:15px 0;
+color:#7a3b5d;
+}
+
+p{
+max-width:700px;
+margin:auto;
+line-height:1.8;
+}
+
+button{
+padding:15px 30px;
+border:none;
+border-radius:30px;
+background:#ff4d94;
+color:white;
+cursor:pointer;
+font-size:16px;
+margin-top:20px;
+}
+
+.hidden{
+display:none;
+}
+
+.card{
+background:white;
+max-width:750px;
+margin:30px auto;
+padding:30px;
+border-radius:20px;
+box-shadow:0 10px 25px rgba(0,0,0,.08);
+}
+
+.memory{
+display:none;
+margin-top:15px;
+font-weight:bold;
+color:#ff4d94;
+}
+
+.heart{
+position:fixed;
+font-size:20px;
+animation:float 8s linear infinite;
+opacity:.7;
+pointer-events:none;
+}
+
+@keyframes float{
+0%{
+transform:translateY(100vh);
+}
+100%{
+transform:translateY(-100px);
+}
+}
+
+</style>
+</head>
+
+<body>
+<!-- HERO -->
+<section class="hero">
+<h1>Happy Birthday</h1>
+<h1 class="name">Alisha</h1>
+
+<p class="quote">
+"Of all the wonderful things this world has ever given me,
+you are still my favourite."
+</p>
+
+<button onclick="scrollToLetter()">
+💌 Read My Letter
+</button>
+</section>
+
+<!-- COUNTDOWN -->
+<section class="countdown">
+<h2>Counting Down To Your Day</h2>
+
+
+
+
+<div id="petals"></div>
+<div class="count-box">
+<div class="box">
+<span id="days">00</span>
+<p>Days</p>
+</div>
+
+<div class="box">
+<span id="hours">00</span>
+<p>Hours</p>
+</div>
+
+<div class="box">
+<span id="minutes">00</span>
+<p>Minutes</p>
+</div>
+
+<div class="box">
+<span id="seconds">00</span>
+<p>Seconds</p>
+</div>
+</div>
+</section>
+
+<!-- LETTER -->
+<section id="letter" class="letter">
+<h2>From My Heart To Yours</h2>
+
+<div class="paper">
+<p id="typedText"></p>
+</div>
+</section>
+
+<!-- REASONS -->
+<section class="reasons">
+
+<h2>Eight Tiny Reasons</h2>
+
+<div class="reason-grid">
+
+<div class="reason-card">01 ❤️ Your Smile</div>
+<div class="reason-card">02 😂 Your Laugh</div>
+<div class="reason-card">03 🌸 Your Kindness</div>
+<div class="reason-card">04 👀 Your Eyes</div>
+
+<div class="reason-card">05 🤝 Your Hand In Mine</div>
+<div class="reason-card">06 ⭐ Your Courage</div>
+<div class="reason-card">07 🌙 Your Dreams</div>
+<div class="reason-card">08 💖 Just You</div>
+
+</div>
+</section>
+
+<!-- TIMELINE -->
+<section class="timeline">
+
+<h2>How We Became Us</h2>
+
+<div class="story-card">
+<h3>The Day We Met</h3>
+<p>A regular afternoon became unforgettable.</p>
+</div>
+
+<div class="story-card">
+<h3>Long Walks</h3>
+<p>Every conversation became my favourite.</p>
+</div>
+
+<div class="story-card">
+<h3>Falling For You</h3>
+<p>Slowly. Then all at once.</p>
+</div>
+
+<div class="story-card">
+<h3>Today</h3>
+<p>The day the world became luckier.</p>
+</div>
+
+</section>
+
+<!-- CAKE -->
+<section class="cake-section">
+
+<h2>Make A Wish 🎂</h2>
+
+<div class="cake">
+🕯️ 🕯️ 🕯️ 🕯️ 🕯️
+</div>
+
+<button onclick="wish()">
+✨ Blow Candles
+</button>
+
+</section>
+
+<!-- FINAL -->
+<section class="final">
+
+<p>
+May every dream find its way to you.
+</p>
+
+<p>
+Forever Yours,<br>
+Aryan ❤️
+</p>
+
+</section>
+</html>
+<script>
+
+for(let i=0;i<25;i++){
+
+let heart=document.createElement("div");
+
+heart.innerHTML="💖";
+
+heart.classList.add("heart");
+
+heart.style.left=Math.random()*100+"%";
+
+heart.style.animationDuration=
+(5+Math.random()*5)+"s";
+
+document.body.appendChild(heart);
+
+}
+
+function start(){
+
+document.getElementById("mainContent").classList.remove("hidden");
+
+const music=document.getElementById("music");
+
+music.play().catch(()=>{});
+
+typeLetter();
+
+window.scrollTo({
+top:window.innerHeight,
+behavior:"smooth"
+});
+
+}
+
+const text=
+`My Dearest Alisha,
+
+Today is your special day.
+
+Thank you for every smile,
+every laugh and every memory.
+
+I hope this birthday becomes one of the happiest days of your life.
+
+Happy Birthday ❤️`;
+
+let index=0;
+let started=false;
+
+function typeLetter(){
+
+if(started) return;
+
+started=true;
+
+const box=document.getElementById("letter");
+
+function write(){
+
+if(index<text.length){
+
+box.innerHTML+=text.charAt(index);
+
+index++;
+
+setTimeout(write,35);
+
+}
+
+}
+
+write();
+
+}
+
+function showMemory(id){
+
+document.getElementById(id).style.display="block";
+
+}
+function wish(){
+alert("✨ Your wish has been sent to the stars ✨");
+
+}
+</script>
+<audio controls=>
+    <source src="AUD-20260610-WA0005.mp3" type="audio/mpeg">
+</audio>
+
+</button>
+<section class="timeline">
+
+
+</section>
+<script src="MusicSurprise.js"></script>
+</body>
+</html>
